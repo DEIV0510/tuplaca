@@ -111,13 +111,24 @@
 
         <div class="hero__stage reveal" data-reveal>
           <div class="hero__stage-bg" aria-hidden="true">
-            <span class="hero__glow"></span><span class="hero__grid"></span>
+            <span class="hero__glow"></span>
+            <span class="hero__grid"></span>
+            <span class="speedlines"></span>
+            <span class="hero__road"></span>
             <canvas id="particles" class="hero__particles"></canvas>
           </div>
           <div class="hero__logo-wrap" data-tilt>
             <img src="assets/logo.png" alt="Tu Placa Vehicular Ibagué" class="hero__logo" width="420" height="420" />
-            <div class="hero__plate hero__plate--a" data-parallax="0.10" data-plate='{"type":"car","text":"ABC 123","city":"COLOMBIA"}'></div>
-            <div class="hero__plate hero__plate--b" data-parallax="0.16" data-plate='{"type":"moto","text":"FCB 51E","city":"COLOMBIA"}'></div>
+            <div class="hero__plate hero__plate--a scan" data-parallax="0.12" data-plate='{"type":"car","text":"ABC 123","city":"COLOMBIA"}'></div>
+          </div>
+          <div class="flap-plate" id="flapPlate" aria-hidden="true">
+            <span class="flap-plate__co">COLOMBIA</span>
+            <div class="flap-plate__row">
+              <span class="flap"></span><span class="flap"></span><span class="flap"></span>
+              <span class="flap-plate__dot"></span>
+              <span class="flap"></span><span class="flap"></span><span class="flap"></span>
+            </div>
+            <span class="flap-plate__city">IBAGUÉ</span>
           </div>
           <p class="hero__tagline">Tu placa, tu seguridad, <em>nuestra prioridad.</em></p>
         </div>
@@ -125,13 +136,37 @@
       <a href="#nosotros" class="hero__scroll" aria-label="Desplázate"><span class="mouse"></span></a>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Duplicados de placas</span><i>✦</i><span>Moto</span><i>✦</i><span>Carro</span><i>✦</i><span>Remolque</span><i>✦</i><span>Conforme a MT-001</span><i>✦</i><span>Envíos a toda Colombia</span><i>✦</i><span>Atención rápida</span><i>✦</i>
-        <span>Duplicados de placas</span><i>✦</i><span>Moto</span><i>✦</i><span>Carro</span><i>✦</i><span>Remolque</span><i>✦</i><span>Conforme a MT-001</span><i>✦</i><span>Envíos a toda Colombia</span><i>✦</i><span>Atención rápida</span><i>✦</i>
+    <!-- HIGHWAY BAND (marquee + driving car & moto) -->
+    <section class="highway" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee__track">
+          <span>Duplicados de placas</span><i>✦</i><span>Moto</span><i>✦</i><span>Carro</span><i>✦</i><span>Remolque</span><i>✦</i><span>Conforme a MT-001</span><i>✦</i><span>Envíos a toda Colombia</span><i>✦</i><span>Atención rápida</span><i>✦</i>
+          <span>Duplicados de placas</span><i>✦</i><span>Moto</span><i>✦</i><span>Carro</span><i>✦</i><span>Remolque</span><i>✦</i><span>Conforme a MT-001</span><i>✦</i><span>Envíos a toda Colombia</span><i>✦</i><span>Atención rápida</span><i>✦</i>
+        </div>
       </div>
-    </div>
+      <div class="highway__road">
+        <span class="road__dashes"></span>
+        <svg class="vehicle vehicle--moto" viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg">
+          <g class="vehicle__trail"><line x1="-10" y1="50" x2="-60" y2="50"/><line x1="-6" y1="62" x2="-44" y2="62"/><line x1="-12" y1="38" x2="-50" y2="38"/></g>
+          <circle class="wheel" cx="36" cy="74" r="18" fill="#0a0b0e" stroke="#3a3f4a" stroke-width="5"/>
+          <circle class="wheel" cx="140" cy="74" r="18" fill="#0a0b0e" stroke="#3a3f4a" stroke-width="5"/>
+          <path d="M36 74 L70 50 L104 50 L120 40 L150 44 L140 74" fill="none" stroke="#e2121f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 50 q10 -16 26 -14 l16 14 Z" fill="#1b1e26" stroke="#e2121f" stroke-width="2"/>
+          <path d="M150 44 l14 -2 q6 0 6 6 l-2 8" fill="none" stroke="#cfd6e0" stroke-width="4" stroke-linecap="round"/>
+          <circle class="headlight" cx="168" cy="48" r="4" fill="#fff7cf"/>
+          <ellipse class="beam" cx="196" cy="50" rx="34" ry="10"/>
+        </svg>
+        <svg class="vehicle vehicle--car" viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg">
+          <g class="vehicle__trail"><line x1="-10" y1="56" x2="-70" y2="56"/><line x1="-6" y1="70" x2="-52" y2="70"/><line x1="-14" y1="44" x2="-58" y2="44"/></g>
+          <path d="M12 70 Q16 50 44 47 L78 44 Q98 26 134 27 L168 30 Q196 33 214 50 L224 55 Q232 60 232 70 L232 76 L12 76 Z" fill="#1b1e26" stroke="#e2121f" stroke-width="2.5"/>
+          <path d="M86 44 L116 30 L150 31 L168 45 Z" fill="#2a2f3a"/>
+          <circle class="wheel" cx="62" cy="78" r="16" fill="#0a0b0e" stroke="#3a3f4a" stroke-width="5"/>
+          <circle class="wheel" cx="186" cy="78" r="16" fill="#0a0b0e" stroke="#3a3f4a" stroke-width="5"/>
+          <circle class="headlight" cx="228" cy="58" r="4.5" fill="#fff7cf"/>
+          <ellipse class="beam" cx="258" cy="60" rx="40" ry="12"/>
+        </svg>
+      </div>
+    </section>
 
     <!-- NOSOTROS + ANTES/DESPUÉS -->
     <section class="section nosotros" id="nosotros">
@@ -315,7 +350,7 @@
     </section>
 
     <!-- GALERÍA -->
-    <section class="section galeria" id="galeria">
+    <section class="section galeria band-dark" id="galeria">
       <div class="container">
         <div class="section__head reveal" data-reveal>
           <span class="kicker">Galería</span>
@@ -346,7 +381,7 @@
     </section>
 
     <!-- COBERTURA -->
-    <section class="section cobertura" id="cobertura">
+    <section class="section cobertura band-dark" id="cobertura">
       <div class="container">
         <div class="section__head reveal" data-reveal>
           <span class="kicker">Cobertura nacional</span>
@@ -357,8 +392,8 @@
           <div class="cobertura__map">
             <svg class="co-map" viewBox="0 0 1024 1024" role="img" aria-label="Mapa de cobertura en Colombia">
               <defs>
-                <linearGradient id="coFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dfe4ea"/><stop offset="100%" stop-color="#c2cad6"/></linearGradient>
-                <radialGradient id="coGlow" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="rgba(226,18,31,.18)"/><stop offset="100%" stop-color="rgba(226,18,31,0)"/></radialGradient>
+                <linearGradient id="coFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c313d"/><stop offset="100%" stop-color="#191c24"/></linearGradient>
+                <radialGradient id="coGlow" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="rgba(255,42,57,.4)"/><stop offset="100%" stop-color="rgba(255,42,57,0)"/></radialGradient>
               </defs>
               <rect width="1024" height="1024" fill="url(#coGlow)"/>
               <g transform="translate(0,1024) scale(0.1,-0.1)">

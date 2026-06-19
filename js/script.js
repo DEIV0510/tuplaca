@@ -350,8 +350,8 @@
       grp.appendChild(make('circle', { class: 'co-pin__ring', cx: c.x, cy: c.y, r: c.hq ? 11 : 8, opacity: c.hq ? 1 : .6 }));
       grp.appendChild(make('circle', { class: 'co-pin__dot', cx: c.x, cy: c.y, r: c.hq ? 5.5 : 4 }));
       const label = c.hq
-        ? make('text', { x: c.x, y: c.y - 30, 'text-anchor': 'middle', fill: '#a60c16', 'font-family': 'Oswald,sans-serif', 'font-size': 22, 'font-weight': 600 })
-        : make('text', { x: c.x + (c.x > 512 ? 14 : -14), y: c.y + 4, 'text-anchor': c.x > 512 ? 'start' : 'end', fill: '#3c4452', 'font-family': 'Oswald,sans-serif', 'font-size': 18, 'font-weight': 500 });
+        ? make('text', { x: c.x, y: c.y - 30, 'text-anchor': 'middle', fill: '#ffffff', 'font-family': 'Oswald,sans-serif', 'font-size': 22, 'font-weight': 600 })
+        : make('text', { x: c.x + (c.x > 512 ? 14 : -14), y: c.y + 4, 'text-anchor': c.x > 512 ? 'start' : 'end', fill: '#cdd3da', 'font-family': 'Oswald,sans-serif', 'font-size': 18, 'font-weight': 500 });
       label.textContent = c.n;
       grp.appendChild(label);
       g.appendChild(grp);
@@ -375,6 +375,27 @@
       if (ciudad) msg += `*Ciudad de envío:* ${ciudad}`;
       window.open(`${WA}?text=${msg}`, '_blank', 'noopener');
     });
+  })();
+
+  /* ---------------- SPLIT-FLAP PLATE GENERATOR ---------------- */
+  (function flapPlate() {
+    const root = $('#flapPlate'); if (!root) return;
+    const flaps = $$('.flap', root); if (!flaps.length) return;
+    const targets = ['ABC123', 'FCB51E', 'XYZ45F', 'TPV007', 'MMC88B'];
+    const charset = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+    let ti = 0;
+    if (reduceMotion) { flaps.forEach((f, i) => f.textContent = targets[0][i] || ''); return; }
+    function roll() {
+      const t = targets[ti % targets.length]; ti++;
+      flaps.forEach((f, i) => {
+        f.classList.add('rolling');
+        const dur = 650 + i * 170 + Math.random() * 220;
+        const iv = setInterval(() => { f.textContent = charset[Math.floor(Math.random() * charset.length)]; }, 70);
+        setTimeout(() => { clearInterval(iv); f.classList.remove('rolling'); f.textContent = t[i] || ''; }, dur);
+      });
+      setTimeout(roll, 3800);
+    }
+    roll();
   })();
 
   /* ---------------- BACK TO TOP + YEAR ---------------- */
